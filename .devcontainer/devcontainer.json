@@ -1,0 +1,31 @@
+{
+  "name": "arpanet-zoo",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "ARPA_RUN": "/var/tmp/arpanet-zoo"
+  },
+  "mounts": [
+    "source=arpanet-zoo-run-${devcontainerId},target=/var/tmp/arpanet-zoo,type=volume"
+  ],
+  "forwardPorts": [
+    18000
+  ],
+  "portsAttributes": {
+    "18000": {
+      "label": "arpa web",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo chown -R vscode:vscode /var/tmp/arpanet-zoo"
+}
